@@ -1,0 +1,20 @@
+[package]
+name = "local_schedule"
+version = "0.1.0"
+edition = "2021"
+description = "Windows タスクスケジューラ経由で `claude -p` ジョブを管理する簡易 GUI"
+
+[dependencies]
+eframe = "0.29"
+egui = "0.29"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "5"
+chrono = "0.4"
+windows-sys = { version = "0.61.2", features = ["Win32_UI_WindowsAndMessaging"] }
+egui_commonmark = "0.18"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
